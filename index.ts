@@ -453,7 +453,9 @@ initSocket(io, db);
 if (process.env.DEV!) {
   app.use("/", proxy("localhost:3000/"));
 } else {
-  app.use(express.static("/setlist/setlist-front/dist"))
+  app.use("/", express.static("/setlist/setlist-front/dist"))
+  app.use("/editRepertoire", express.static("/setlist/setlist-front/dist"))
+  app.use("/editSetlist/:id", express.static("/setlist/setlist-front/dist"))
 }
 
 const PORT = process.env.DEV ? 8080 : 80;
