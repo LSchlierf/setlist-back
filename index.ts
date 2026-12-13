@@ -446,7 +446,15 @@ app.use("/api/user", userRouter);
 
 initSocket(io, db);
 
-app.use("/", proxy("localhost:3000/"));
+/***
+ * Frontend
+ */
+
+if (process.env.DEV!) {
+  app.use("/", proxy("localhost:3000/"));
+} else {
+  app.use(express.static("/setlist/setlist-front/dist"))
+}
 
 const PORT = process.env.DEV ? 8080 : 80;
 
